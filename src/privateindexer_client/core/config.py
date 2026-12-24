@@ -4,7 +4,7 @@ import threading
 
 from privateindexer_client.core import logger
 
-APP_VERSION = "1.11.0"
+APP_VERSION = "1.11.1"
 
 DATA_DIR = "/app/data"
 
