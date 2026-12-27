@@ -153,8 +153,6 @@ jobs:
             --arg content "$CONTENT" \
             --arg title "$TITLE" \
             --arg description "$DESCRIPTION" \
-            --arg docs_url "$DOCS_URL" \
-            --arg compare_url "$COMPARE_URL" \
             --arg release_url "$RELEASE_URL" \
             --argjson allowed_mentions "$ALLOWED_MENTIONS" \
             '{
@@ -164,11 +162,7 @@ jobs:
                 title: $title,
                 description: $description,
                 url: $release_url,
-                color: 5763719,
-                fields: [{
-                  name: "🔗 Links",
-                  value: ($docs_url + "\n" + $compare_url + "\n" + $release_url)
-                }]
+                color: 5763719
               }]
             }')"
           
