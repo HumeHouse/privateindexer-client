@@ -139,7 +139,7 @@ jobs:
             DESCRIPTION="${DESCRIPTION:0:3797}..."
           fi
           
-          TITLE="🚀 PrivateIndexer ${VERSION} is now available on ghcr.io!"
+          TITLE="🚀 PrivateIndexer Client ${VERSION} is now available on ghcr.io!"
           
           if [[ -n "$DISCORD_ROLE_ID" ]]; then
             CONTENT="<@&${DISCORD_ROLE_ID}>"
