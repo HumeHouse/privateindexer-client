@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           
           VERSION="${INPUT_VERSION#v}"
-          TAG="v${VERSION}"
+          TAG="${VERSION}"
           
           if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::Invalid version '$INPUT_VERSION'. Use a version such as 1.11.2."
@@ -98,7 +98,7 @@ jobs:
             echo "Release $TAG already exists; keeping the existing release."
           else
             gh release create "$TAG" \
-              --title "PrivateIndexer $TAG" \
+              --title "$TAG" \
               --target "$GITHUB_SHA" \
               --generate-notes
           fi
@@ -153,8 +153,6 @@ jobs:
             --arg content "$CONTENT" \
             --arg title "$TITLE" \
             --arg description "$DESCRIPTION" \
-            --arg docs_url "$DOCS_URL" \
-            --arg compare_url "$COMPARE_URL" \
             --arg release_url "$RELEASE_URL" \
             --argjson allowed_mentions "$ALLOWED_MENTIONS" \
             '{
@@ -164,11 +162,7 @@ jobs:
                 title: $title,
                 description: $description,
                 url: $release_url,
-                color: 5763719,
-                fields: [{
-                  name: "🔗 Links",
-                  value: ($docs_url + "\n" + $compare_url + "\n" + $release_url)
-                }]
+                color: 5763719
               }]
             }')"
           
